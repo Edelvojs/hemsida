@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="sv" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EdelVoice – Svensk röstdemo</title>
+  <meta name="description" content="EdelVoice – en snygg, snabb demowebb för svensk AI‑röst. Spela upp prov, skriv till tal och ladda upp egna ljud." />
+  <meta property="og:title" content="EdelVoice – Svensk röstdemo" />
+  <meta property="og:description" content="Spela upp röstprov, skriv text till tal och dela en enkel demowebb. Klar för Vercel." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            brand: {
+              50:'#ecfeff',100:'#cffafe',200:'#a5f3fc',300:'#67e8f9',400:'#22d3ee',
+              500:'#06b6d4',600:'#0891b2',700:'#0e7490',800:'#155e75',900:'#164e63'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(0,0,0,0.08)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass { backdrop-filter: saturate(140%) blur(12px); background: rgba(255,255,255,0.6); }
+    @media (prefers-color-scheme: dark) {
+      .glass { background: rgba(17,24,39,0.6); }
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800 dark:bg-gray-950 dark:text-gray-100">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur border-b border-white/20 dark:border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="#" class="flex items-center gap-3">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-white shadow-soft">EV</span>
+          <span class="font-extrabold tracking-tight text-lg">EdelVoice</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#features" class="hover:text-brand-600">Funktioner</a>
+          <a href="#demo" class="hover:text-brand-600">Demo</a>
+          <a href="#pricing" class="hover:text-brand-600">Priser</a>
+          <a href="#faq" class="hover:text-brand-600">FAQ</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="#demo" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gray-900 text-white dark:bg-white dark:text-gray-900 px-4 py-2 text-sm font-semibold shadow-soft hover:opacity-90">Prova nu</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50 via-white to-white dark:from-brand-900/40 dark:via-gray-950 dark:to-gray-950"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-10 sm:pt-24 sm:pb-16">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+            Svensk AI‑röst, <span class="text-brand-600">redo att visas</span>
+          </h1>
+          <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-prose">
+            En ren och snabb demowebb för att spela upp röstprov, skriva text till tal och dela med kunder. Helt statisk – perfekt att lägga på GitHub och deploya på Vercel.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#demo" class="inline-flex items-center justify-center rounded-xl bg-brand-600 text-white px-5 py-3 font-semibold shadow-soft hover:bg-brand-700">Prova demot</a>
+            <a href="#how" class="inline-flex items-center justify-center rounded-xl border border-gray-300 dark:border-white/20 px-5 py-3 font-semibold hover:bg-gray-50 dark:hover:bg-white/5">Hur du publicerar</a>
+          </div>
+          <div class="mt-6 flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400">
+            <div class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span> HTTPS & CDN via Vercel</div>
+            <div class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span> Ingen backend krävs</div>
+          </div>
+        </div>
+        <div>
+          <div class="glass rounded-2xl p-4 sm:p-6 shadow-soft ring-1 ring-black/5 dark:ring-white/10">
+            <div class="aspect-video w-full overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-900 flex items-center justify-center">
+              <div class="text-center p-6">
+                <p class="text-sm text-gray-500 dark:text-gray-400">Interaktiv demo</p>
+                <h3 class="text-xl font-bold mt-1">Skriv text och lyssna direkt</h3>
+                <div class="mt-4 grid gap-3">
+                  <textarea id="ttsText" class="w-full rounded-xl border border-gray-300 dark:border-white/10 bg-white dark:bg-gray-900 p-3 focus:outline-none focus:ring-2 focus:ring-brand-500" rows="3" placeholder="Skriv något på svenska…">Hej! Det här är ett demoprojekt för EdelVoice.</textarea>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <select id="voiceSelect" class="flex-1 min-w-[180px] rounded-xl border border-gray-300 dark:border-white/10 bg-white dark:bg-gray-900 p-3"></select>
+                    <button id="speakBtn" class="rounded-xl bg-gray-900 text-white dark:bg-white dark:text-gray-900 px-4 py-2 font-semibold">Spela upp</button>
+                    <button id="stopBtn" class="rounded-xl border border-gray-300 dark:border-white/10 px-4 py-2 font-semibold">Stoppa</button>
+                  </div>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">Använder webbläsarens inbyggda talsyntes (för demo). Byt röst i listan.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-16 sm:py-24 bg-white dark:bg-gray-950">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl p-6 border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-900 shadow-soft">
+          <h3 class="font-bold text-lg">Ladda upp röstprov</h3>
+          <p class="mt-1 text-gray-600 dark:text-gray-300">Spela upp egna .mp3/.wav-filer direkt i webben.</p>
+          <div class="mt-4">
+            <input id="fileInput" type="file" accept="audio/*" class="block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-brand-600 file:px-4 file:py-2 file:font-semibold file:text-white hover:file:bg-brand-700" />
+            <audio id="uploadPlayer" controls class="mt-3 w-full rounded-xl"></audio>
+          </div>
+        </div>
+        <div class="rounded-2xl p-6 border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-900 shadow-soft">
+          <h3 class="font-bold text-lg">Förberedda prov</h3>
+          <p class="mt-1 text-gray-600 dark:text-gray-300">Fyra exempel du kan byta ut med egna ljudfiler.</p>
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-gray-200 dark:border-white/10 p-3">
+              <p class="text-sm font-medium">Neutral</p>
+              <audio controls class="mt-2 w-full rounded-lg" src="samples/sample1.mp3"></audio>
+            </div>
+            <div class="rounded-xl border border-gray-200 dark:border-white/10 p-3">
+              <p class="text-sm font-medium">Varm</p>
+              <audio controls class="mt-2 w-full rounded-lg" src="samples/sample2.mp3"></audio>
+            </div>
+            <div class="rounded-xl border border-gray-200 dark:border-white/10 p-3">
+              <p class="text-sm font-medium">Karaktär</p>
+              <audio controls class="mt-2 w-full rounded-lg" src="samples/sample3.mp3"></audio>
+            </div>
+            <div class="rounded-xl border border-gray-200 dark:border-white/10 p-3">
+              <p class="text-sm font-medium">Sälj</p>
+              <audio controls class="mt-2 w-full rounded-lg" src="samples/sample4.mp3"></audio>
+            </div>
+          </div>
+          <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Lägg dina filer i <code>/samples</code> i repot och uppdatera filnamn.</p>
+        </div>
+        <div class="rounded-2xl p-6 border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-900 shadow-soft">
+          <h3 class="font-bold text-lg">Dela enkelt</h3>
+          <p class="mt-1 text-gray-600 dark:text-gray-300">Klar att hostas på Vercel med ditt domännamn.</p>
+          <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300 list-disc pl-5">
+            <li>1 fil (<code>index.html</code>) – inga byggsteg</li>
+            <li>Snabb laddtid och fin SEO</li>
+            <li>Dark mode out‑of‑the‑box</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section id="demo" class="py-16 sm:py-24 bg-gray-50 dark:bg-gray-900">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Lyssna på demot</h2>
+          <p class="mt-2 text-gray-600 dark:text-gray-300">Klicka på ett kort för att spela upp. Byt enkelt mot dina egna ljud.</p>
+        </div>
+        <a href="#how" class="hidden sm:inline-flex items-center rounded-xl border border-gray-300 dark:border-white/10 px-4 py-2 font-semibold">Så publicerar du</a>
+      </div>
+
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Demo cards -->
+        <div class="group rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-950 p-5 shadow-soft hover:translate-y-[-2px] transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">Reklam</h3>
+            <span class="text-xs rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200 px-2 py-1">15s</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Ett energiskt klipp med tydlig call‑to‑action.</p>
+          <audio controls class="mt-3 w-full rounded-xl" src="samples/ad-energi.mp3"></audio>
+        </div>
+        <div class="group rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-950 p-5 shadow-soft hover:translate-y-[-2px] transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">Berättarröst</h3>
+            <span class="text-xs rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200 px-2 py-1">30s</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Mjukare ton för längre format.</p>
+          <audio controls class="mt-3 w-full rounded-xl" src="samples/voiceover-soft.mp3"></audio>
+        </div>
+        <div class="group rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-950 p-5 shadow-soft hover:translate-y-[-2px] transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">Kundtjänst</h3>
+            <span class="text-xs rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200 px-2 py-1">10s</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Neutral, tydlig och snabb.</p>
+          <audio controls class="mt-3 w-full rounded-xl" src="samples/support-neutral.mp3"></audio>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-center">Priser</h2>
+      <p class="mt-2 text-center text-gray-600 dark:text-gray-300">Byt texten här mot era faktiska priser – det här är exempel.</p>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-950 p-6 shadow-soft">
+          <p class="text-sm font-semibold text-brand-600">Start</p>
+          <h3 class="mt-1 text-3xl font-extrabold">Gratis</h3>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Demowebb + 4 ljudprov</p>
+          <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300 list-disc pl-5">
+            <li>Statisk hosting</li>
+            <li>Ingen inloggning</li>
+            <li>Egen domän</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border-2 border-brand-600 bg-white dark:bg-gray-950 p-6 shadow-soft">
+          <p class="text-sm font-semibold text-brand-600">Pro</p>
+          <h3 class="mt-1 text-3xl font-extrabold">199 kr<span class="text-base font-semibold text-gray-500 dark:text-gray-400">/mån</span></h3>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Utöka med fler sidor & komponenter</p>
+          <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300 list-disc pl-5">
+            <li>Custom sektioner</li>
+            <li>Grundläggande formulär</li>
+            <li>Support via e‑post</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-950 p-6 shadow-soft">
+          <p class="text-sm font-semibold text-brand-600">Enterprise</p>
+          <h3 class="mt-1 text-3xl font-extrabold">Kontakta oss</h3>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Integrationer, spårning, auth m.m.</p>
+          <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300 list-disc pl-5">
+            <li>Designsystem</li>
+            <li>Analytics</li>
+            <li>SLA</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 sm:py-24 bg-gray-50 dark:bg-gray-900">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-center">Vanliga frågor</h2>
+      <div class="mt-8 divide-y divide-gray-200 dark:divide-white/10 rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden">
+        <details class="group open:bg-white/60 dark:open:bg-white/5 p-6">
+          <summary class="cursor-pointer font-semibold">Behöver jag en server eller backend?</summary>
+          <p class="mt-2 text-gray-600 dark:text-gray-300">Nej. Den här sidan är helt statisk och funkar direkt på Vercel. TTS‑demot använder webbläsarens inbyggda talsyntes.</p>
+        </details>
+        <details class="group p-6">
+          <summary class="cursor-pointer font-semibold">Kan jag använda egna ljud?</summary>
+          <p class="mt-2 text-gray-600 dark:text-gray-300">Ja – ladda upp en fil via rutan eller lägg dem i mappen <code>samples/</code> i ditt repo och peka spelarna dit.</p>
+        </details>
+        <details class="group p-6">
+          <summary class="cursor-pointer font-semibold">Hur kopplar jag min One.com‑domän?</summary>
+          <p class="mt-2 text-gray-600 dark:text-gray-300">Lägg till domänen i Vercel → <em>Domains</em>, och skapa de DNS‑poster som visas inne på One.com. Ofta: en CNAME för <code>www</code> mot <code>cname.vercel-dns.com</code> och ett A‑record (eller ALIAS/ANAME) för root som pekar på Vercel. Vänta på DNS‑spridning, klart.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to publish -->
+  <section id="how" class="py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-center">Publicera med GitHub + Vercel</h2>
+      <ol class="mt-8 space-y-3 text-gray-700 dark:text-gray-300">
+        <li><strong>GitHub:</strong> Skapa ett repo (t.ex. <code>edelvoice-web</code>). Lägg <code>index.html</code> i rotmappen. Lägg ev. ljud i <code>/samples</code>.</li>
+        <li><strong>Vercel:</strong> Importera repot → välj <em>Framework: Other</em> (statisk). Build command: <code>—</code> (tomt), Output: <code>/</code>.</li>
+        <li><strong>Domän:</strong> Lägg till din domän i projektets <em>Settings → Domains</em> och konfigurera DNS på One.com enligt instruktionerna.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">Tips: Lägg till en <code>README.md</code> i repot med hur man byter provfiler och texter.</p>
+    </div>
+  </section>
+
+  <footer class="py-10 border-t border-gray-200 dark:border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-gray-500 dark:text-gray-400">© <span id="year"></span> EdelVoice – Demo. Gör vad du vill med koden.</p>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="#" class="hover:text-brand-600">Integritet</a>
+        <a href="mailto:info@example.com" class="hover:text-brand-600">Kontakt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // File upload → audio player
+    const fileInput = document.getElementById('fileInput');
+    const uploadPlayer = document.getElementById('uploadPlayer');
+    fileInput?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      uploadPlayer.src = url;
+      uploadPlayer.play().catch(()=>{});
+    });
+
+    // Web Speech API – list Swedish voices if available, fall back to any
+    const voiceSelect = document.getElementById('voiceSelect');
+    const speakBtn = document.getElementById('speakBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const ttsText = document.getElementById('ttsText');
+
+    let voices = [];
+    function fillVoices() {
+      voices = window.speechSynthesis.getVoices();
+      const svVoices = voices.filter(v => v.lang?.toLowerCase().startsWith('sv'));
+      const list = svVoices.length ? svVoices : voices;
+      voiceSelect.innerHTML = '';
+      list.forEach((v, i) => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+    }
+    fillVoices();
+    if (typeof speechSynthesis !== 'undefined') {
+      speechSynthesis.onvoiceschanged = fillVoices;
+    }
+
+    let utterance;
+    speakBtn?.addEventListener('click', () => {
+      const text = ttsText.value.trim();
+      if (!text) return;
+      if (utterance) window.speechSynthesis.cancel();
+      utterance = new SpeechSynthesisUtterance(text);
+      const chosen = voices.find(v => v.name === voiceSelect.value);
+      if (chosen) utterance.voice = chosen;
+      utterance.rate = 1; // 0.1–10
+      utterance.pitch = 1; // 0–2
+      window.speechSynthesis.speak(utterance);
+    });
+    stopBtn?.addEventListener('click', () => window.speechSynthesis.cancel());
+  </script>
+</body>
+</html>
